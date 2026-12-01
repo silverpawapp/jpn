@@ -1,0 +1,48 @@
+{
+ "title": "論理的に読むコツ",
+ "lead": "入試の国語は「センス」ではなく「ルール」で解ける。読む前に、この7つを覚えよう。",
+ "sections": [
+  {
+   "no": "1",
+   "title": "筆者の目で読む",
+   "html": "<p>文章は「<b>筆者が言いたいこと</b>」を伝えるために書かれている。</p><div class='flow'><div class='fbox ng'>✕ 自分ならこう思う<br>✕ ふつうはこうだよね</div><div class='farrow'>▶</div><div class='fbox ok'>○ 筆者はこう言っている</div></div><p>自分の常識や考え（価値観）を入れて読むと、まちがえる。入試の文章は、<b>ふつうに読むとわかりにくい文章</b>がわざと選ばれている。だからこそ、自分の考えではなく、書いてあることだけを手がかりにする。</p>"
+  },
+  {
+   "no": "2",
+   "title": "答えは全部、本文の中にある",
+   "html": "<p>本文に<b>書かれていないことは、正しくても答えにならない</b>。</p><div class='rule'>選択肢を選ぶときは、必ず本文の「根拠」に線を引いてから選ぶ。</div><p>まちがいの選択肢には型がある。</p><table class='tbl'><tr><th>型</th><th>例</th></tr><tr><td>書いていない</td><td>本文にない内容が入っている</td></tr><tr><td>言いすぎ</td><td>「すべて」「必ず」「〜べきではない」など</td></tr><tr><td>逆</td><td>本文と反対のことを言っている</td></tr><tr><td>すりかえ</td><td>本文の言葉を使っているが、組み合わせがちがう</td></tr></table>"
+  },
+  {
+   "no": "3",
+   "title": "抽象と具体",
+   "html": "<p><b>抽象</b>＝まとめた言い方。<b>具体</b>＝目に見える、くわしい例。</p><div class='flow col'><div class='fbox abs'>抽象：果物</div><div class='farrow'>▼</div><div class='frow'><div class='fbox ex'>りんご</div><div class='fbox ex'>みかん</div><div class='fbox ex'>ぶどう</div></div></div><p><b>筆者の主張は、抽象</b>で書かれる。具体例は、主張をわかりやすくするための材料。具体例を読んだら「<b>つまり何が言いたいのか</b>」と抽象にもどろう。</p>"
+  },
+  {
+   "no": "4",
+   "title": "論理の型①　A＝B（言い換え）",
+   "html": "<p>筆者は、同じ主張を<b>形を変えてくり返す</b>。</p><div class='flow col'><div class='fbox abs'>筆者の主張（抽象）</div><div class='farrow'>＝</div><div class='frow'><div class='fbox ex'>具体例</div><div class='fbox cite'>引用</div><div class='fbox meta'>比喩</div></div></div><p>具体例・引用（ことわざ、ほかの人の言葉）・比喩（たとえ）は、すべて主張と<b>イコール</b>。だから、わかりにくい比喩も「主張に置きかえる」と意味がわかる。</p><p class='sig-line'>目じるし：<span class='k'>たとえば</span><span class='k'>つまり</span><span class='k'>このように</span><span class='k'>〜のようだ</span><span class='k'>同じ</span></p>"
+  },
+  {
+   "no": "5",
+   "title": "論理の型②　対立（A⇔B）",
+   "html": "<p>二つのものを<b>比べて</b>、ちがいをはっきりさせる。</p><div class='flow'><div class='fbox ta-a'>A<br>よくある見方</div><div class='farrow'>⇔</div><div class='fbox ta-b'>B<br>筆者の立場</div></div><p>「AではなくB」の形になったら、<b>Bが筆者の主張</b>であることが多い。<br>「<b>もちろん</b>Aもよい。<b>しかし</b>B」は<b>譲歩</b>。相手の考えを少しみとめてから、主張にもどる型。「もちろん」の側を主張と取りちがえないこと。</p><p class='sig-line'>目じるし：<span class='k'>しかし</span><span class='k'>一方</span><span class='k'>〜に対し</span><span class='k'>反対に</span><span class='k'>前者・後者</span><span class='k'>もちろん</span></p>"
+  },
+  {
+   "no": "6",
+   "title": "論理の型③　因果（A→B）",
+   "html": "<p><b>原因</b>があって、<b>結果</b>が起こる。</p><div class='flow'><div class='fbox cz-c'>原因</div><div class='farrow'>▶</div><div class='fbox cz-e'>結果</div></div><p>「なぜか」と聞く問題（理由の問題）は、因果の構図を探す。「なぜ〜か」と問いを立てた文章は、すぐ後に答えがあることが多い。原因と結果のあいだが何段階もつながっていることもある。</p><p class='sig-line'>目じるし：<span class='k'>なぜなら</span><span class='k'>〜からである</span><span class='k'>だから</span><span class='k'>そのため</span><span class='k'>〜からこそ</span></p>"
+  },
+  {
+   "no": "7",
+   "title": "問題を解く流れ",
+   "html": "<ol class='steps'><li><b>設問は、何問あるかと傍線の場所だけ</b>見る（中身は覚えなくていい）</li><li><b>1段落ずつ</b>読んで、段落に記号を書く（〰 主張・( ) 例・⇔ 対立・→ 因果・Q 問い）</li><li>答えがありそうな段落に <b>○</b></li><li>全部読んでから、問題を1問ずつ。<b>○の段落にもどって</b>根拠を探す</li><li>選択肢・自分の答えを<b>本文と照らし合わせる</b></li></ol><div class='rule'>指示語（これ・その・このような）は、ふつう<b>直前</b>を指す。答えを当てはめて意味が通るか確かめる。</div><p>くわしくは「長文の読み方」のカードを見よう。</p>"
+  }
+ ],
+ "howto": [
+  "「論理的に読むコツ」と「長文の読み方」を読む。",
+  "文章を選び、「読む」で1段落ずつ読む。段落を読むたびに記号（〰 ( ) ⇔ → Q）と ○ を付ける。点線の言葉はタップすると意味が出る。",
+  "全部読んだら、意味段落に区切る。",
+  "「問題」を解く。上の地図の段落番号を押すと、その段落が開く。",
+  "「ふり返り」で、自分の地図とお手本をくらべ、色分け（A＝B・対立・因果）で文章の構図を見直す。"
+ ]
+}

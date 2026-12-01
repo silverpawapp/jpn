@@ -1,0 +1,42 @@
+{
+  "title": "長文の読み方",
+  "sub": "覚えないで、記号に残して読む",
+  "cards": [
+    {
+      "title": "覚えない。書いて残す。",
+      "html": "<p>長い文章を読んでいると、前に書いてあったことがぬけていく。これは、<b>だれにでも起こる</b>こと。</p><div class='flow col'><div class='fbox ng'>✕ 頭の中に全部覚えておく</div><div class='farrow'>▼</div><div class='fbox ok'>○ 段落ごとに記号を書いて残す</div></div><p>記号を書いておけば、あとで<b>どこにもどればいいか</b>がすぐわかる。読み直しが減るので、時間も短くなる。</p>"
+    },
+    {
+      "title": "評論文の形",
+      "html": "<p>評論文は、だいたい3つの部分でできている。</p><div class='flow col'><div class='fbox'>序論　話題・問い（〜ではないか？）</div><div class='farrow'>▼</div><div class='fbox ex'>本論　理由・例・くらべる</div><div class='farrow'>▼</div><div class='fbox abs'>結論　筆者の主張 ★</div></div><table class='tbl'><tr><th>主張がある場所</th><th>名前</th></tr><tr><td>はじめ</td><td>頭括型</td></tr><tr><td>終わり（いちばん多い）</td><td>尾括型</td></tr><tr><td>はじめと終わり</td><td>双括型</td></tr></table>"
+    },
+    {
+      "title": "読む前に見る3つ",
+      "html": "<ol class='steps'><li><b>題名</b>：何の話か、見当をつける</li><li><b>注・リード文</b>：むずかしい言葉や、文章の前の説明</li><li><b>設問</b>：何問あるか、<b>傍線が何段落にあるか</b>だけ見る</li></ol><div class='rule'>設問の中身は、まだ覚えなくていい。</div><p>紙では、<b>段落に①②③…と番号をふる</b>。傍線のある段落番号に、問題の番号（問1など）を小さく書いておく。</p>"
+    },
+    {
+      "title": "拾う言葉",
+      "html": "<p>読みながら、次の言葉に気づいたら印をつける。</p><table class='tbl'><tr><th>種類</th><th>例</th></tr><tr><td>何度も出る言葉</td><td>筆者がいちばん話したいこと</td></tr><tr><td>「 」の言葉</td><td>筆者が特別な意味で使っている</td></tr><tr><td>対になる言葉</td><td>結果⇔過程、便利⇔不便</td></tr><tr><td>接続語</td><td>しかし・つまり・たとえば・なぜなら・だから</td></tr><tr><td>文の終わり</td><td>〜のである・〜べきだ・〜ではないか</td></tr></table><p>とくに「<b>しかし</b>」の後と、「<b>〜のである</b>」の文は、主張が来やすい。</p>"
+    },
+    {
+      "title": "記号のルール",
+      "html": "<p>アプリのボタンと、紙に書く記号は<b>同じ</b>。</p><table class='tbl sym'><tr><th>記号</th><th>意味</th><th>紙での書き方</th></tr><tr><td class='sy'>〰</td><td>主張</td><td>その文に波線</td></tr><tr><td class='sy'>( )</td><td>例・引用・たとえ</td><td>例の部分をかっこでくくる</td></tr><tr><td class='sy'>⇔</td><td>対立（くらべる）</td><td>くらべている2つを⇔で結ぶ</td></tr><tr><td class='sy'>→</td><td>因果（原因と結果）</td><td>原因→結果と矢印</td></tr><tr><td class='sy'>Q</td><td>問い</td><td>「〜か」の文の横にQ</td></tr><tr><td class='sy'>○</td><td>答えがありそう</td><td>段落番号を○で囲む</td></tr><tr><td class='sy'>△</td><td>よくわからない</td><td>段落番号の横に△。あとで読む</td></tr></table>"
+    },
+    {
+      "title": "1段落ずつ読む",
+      "html": "<div class='flow col'><div class='fbox'>1段落読む</div><div class='farrow'>▼</div><div class='fbox'>止まる</div><div class='farrow'>▼</div><div class='fbox abs'>記号を書く（〰 ( ) ⇔ → Q）</div><div class='farrow'>▼</div><div class='fbox ok'>答えがありそうなら ○</div><div class='farrow'>▼</div><div class='fbox'>次の段落へ</div></div><p>わからない段落は、△を付けて先へ進む。止まって考えこまない。</p>"
+    },
+    {
+      "title": "意味段落に分ける",
+      "html": "<p>全部読んだら、記号を見て、段落を<b>2〜4のまとまり</b>に分ける。これを意味段落という。</p><div class='flow col'><div class='fbox'>① ( )　② Q</div><div class='farrow'>— ここで区切る —</div><div class='fbox ex'>③ →　④ ⇔　⑤ ( )</div><div class='farrow'>— ここで区切る —</div><div class='fbox abs'>⑥ 〰</div></div><p>Qのあとから本論、〰が続くところが結論になりやすい。「では」「このように」「もちろん」も、区切りの目じるし。紙では、段落のあいだに<b>／</b>を書く。</p>"
+    },
+    {
+      "title": "全部読んでから解く",
+      "html": "<ol class='steps'><li>問題を<b>1問ずつ</b>読む</li><li>傍線のある段落と、<b>○の段落</b>にもどる</li><li>答えの<b>根拠</b>になる文を見つけて、線を引く</li><li>選択肢を、その文と<b>照らし合わせる</b></li><li>△の段落の問題は、最後にもう一度</li></ol><div class='rule'>答えは全部、本文の中にある。根拠の文を見つけてから選ぶ。</div>"
+    },
+    {
+      "title": "紙で解くときも同じ",
+      "html": "<p>アプリでしていることを、紙では手で書く。</p><table class='tbl'><tr><th>アプリ</th><th>紙</th></tr><tr><td>段落番号</td><td>①②③…と番号をふる</td></tr><tr><td>記号のボタン</td><td>段落の横に〰 ( ) ⇔ → Q</td></tr><tr><td>○ ボタン</td><td>段落番号を○で囲む</td></tr><tr><td>意味段落の区切り</td><td>段落のあいだに／</td></tr><tr><td>地図から段落を開く</td><td>○の段落にもどって読む</td></tr></table><p>アプリで何回も練習して、<b>記号を書く手が自然に動く</b>ようにしよう。</p>"
+    }
+  ]
+}
