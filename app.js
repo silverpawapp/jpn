@@ -340,7 +340,22 @@
     const RES = stepKey(n, d.ver);
     const res = store.get(RES, {});
     const setRes = (id, v) => { res[id] = v; store.set(RES, res); drawDots(); };
-    let i = Math.min(store.get(RES + "-at", 0), d.items.length - 1);
+    // 出す順番。shuffle のステップは、はじめて開いたときに順番をまぜて、その順番を保存する
+    let items = d.items;
+    if (d.shuffle) {
+      let order = store.get(RES + "-order", null);
+      const N = d.items.length;
+      const valid = Array.isArray(order) && order.length === N && order.slice().sort((x, y) => x - y).every((v, k) => v === k);
+      if (!valid) {
+        do {
+          order = [...Array(N).keys()];
+          for (let k = N - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [order[k], order[r]] = [order[r], order[k]]; }
+        } while (N > 2 && order.some((v, k) => k > 0 && v === order[k - 1] + 1));
+        store.set(RES + "-order", order);
+      }
+      items = order.map((k) => d.items[k]);
+    }
+    let i = Math.min(store.get(RES + "-at", 0), items.length - 1);
 
     const lesson = el("details", { class: "lesson", open: Object.keys(res).length === 0 ? true : null },
       el("summary", null, "見分け方・考え方"),
@@ -350,21 +365,27 @@
     const box = el("div");
     const prev = el("button", { type: "button", class: "nav-btn" }, "◀ 前へ");
     const next = el("button", { type: "button", class: "nav-btn go" }, "次へ ▶");
+    const nextHint = el("p", { class: "next-hint", "aria-live": "polite" });
     function drawDots() {
-      dots.replaceChildren(...d.items.map((it, j) => el("span", { class: "dot" + (j === i ? " on" : "") + (res[it.id] ? " r-" + res[it.id] : "") })));
+      // 答えるまで「次へ」は押せない
+      const answered = !!res[items[i].id];
+      next.disabled = !answered;
+      nextHint.textContent = answered ? "" : "答えると「次へ」が押せるようになる";
+      dots.replaceChildren(...items.map((it, j) => el("span", { class: "dot" + (j === i ? " on" : "") + (res[it.id] ? " r-" + res[it.id] : "") })));
       const ok = Object.values(res).filter((v) => v === "ok").length;
-      count.textContent = (i + 1) + " / " + d.items.length + (Object.keys(res).length ? "　正解 " + ok : "");
+      count.textContent = (i + 1) + " / " + items.length + (Object.keys(res).length ? "　正解 " + ok : "");
     }
     function show() {
       store.set(RES + "-at", i);
       drawDots();
-      box.replaceChildren(STEP_CARD[n](d, d.items[i], setRes));
+      box.replaceChildren(STEP_CARD[n](d, items[i], setRes));
       prev.disabled = i === 0;
-      next.textContent = i === d.items.length - 1 ? "メニューにもどる ▶" : "次へ ▶";
+      next.textContent = i === items.length - 1 ? "メニューにもどる ▶" : "次へ ▶";
     }
     prev.addEventListener("click", () => { if (i > 0) { i--; show(); box.scrollIntoView({ block: "start" }); } });
     next.addEventListener("click", () => {
-      if (i < d.items.length - 1) { i++; show(); box.scrollIntoView({ block: "start" }); } else location.hash = "#/";
+      if (!res[items[i].id]) return;
+      if (i < items.length - 1) { i++; show(); box.scrollIntoView({ block: "start" }); } else location.hash = "#/";
     });
     main.replaceChildren(
       el("h1", null, "ステップ" + n + "　" + d.title),
@@ -372,7 +393,8 @@
       lesson,
       el("div", { class: "card-top" }, dots, count),
       box,
-      el("div", { class: "card-nav" }, prev, next));
+      el("div", { class: "card-nav" }, prev, next),
+      nextHint);
     show();
   }
   const verdict = (ok, txt) => el("div", { class: "verdict " + (ok ? "ok" : "ng") }, txt);
@@ -431,37 +453,26 @@
   function step1Card(d, it, setRes) {
     const card = el("section", { class: "qcard" });
     const blank = el("span", { class: "blank" }, "（　　）");
-    let pick = null;
     const btns = d.conj.map((c) => el("button", { type: "button", class: "conjb" }, c.w));
-    const decide = el("button", { type: "button", class: "go", disabled: true }, "これに決める");
     const ex = el("div", { class: "explain", hidden: true });
-    btns.forEach((b, j) => b.addEventListener("click", () => {
-      pick = j;
-      blank.textContent = "（" + d.conj[j].w + "）";
-      blank.classList.add("filled");
-      btns.forEach((bb, k) => bb.setAttribute("aria-pressed", String(k === j)));
-      decide.disabled = false;
-    }));
-    decide.addEventListener("click", () => {
-      const c = d.conj[pick];
-      const ok = c.w === it.ans;
+    btns.forEach((b, pick) => b.addEventListener("click", () => {
+      const ok = d.conj[pick].w === it.ans;
       const A = d.conj.find((x) => x.w === it.ans);
       setRes(it.id, ok ? "ok" : "ng");
       btns.forEach((bb, k) => { bb.disabled = true; if (d.conj[k].w === it.ans) bb.classList.add("right"); else if (k === pick) bb.classList.add("wrong"); });
-      decide.hidden = true;
-      blank.textContent = "（" + it.ans + "）"; blank.classList.add("ans");
+      blank.textContent = "（" + it.ans + "）"; blank.classList.add("filled", "ans");
       ex.replaceChildren(
         verdict(ok, ok ? "正解！" : "答えは「" + it.ans + "」"),
+        ok ? "" : el("p", { class: "muted small" }, "「" + d.conj[pick].w + "」は「" + d.conj[pick].name + "」のつながり。この2つの文は「" + A.name + "」のつながりになっている。"),
         el("div", { class: "relbox" }, el("span", { class: "relmark" }, A.mark), el("span", null, el("b", null, A.name), "：", A.tip)),
         el("p", null, it.why),
         el("div", { class: "btns" }, againBtn(() => card.replaceWith(step1Card(d, it, setRes)))));
       ex.hidden = false; goDown(ex);
-    });
+    }));
     card.append(
-      el("p", { class: "qtext" }, "（　）に入る言葉はどれ？ 押すと文に入るので、読んで確かめてから決めよう。"),
+      el("p", { class: "qtext" }, "（　）に入る言葉はどれ？ 頭の中で入れて読んでみてから選ぼう。"),
       el("div", { class: "passage" }, it.a, el("br"), blank, "、", it.b),
       el("div", { class: "conjs" }, btns),
-      el("div", { class: "btns" }, decide),
       ex);
     return card;
   }
@@ -493,7 +504,6 @@
       exA.hidden = false; partB.hidden = false;
       unlocked = true;
       sBtns.forEach((sb) => { sb.classList.remove("locked"); sb.removeAttribute("aria-disabled"); });
-      if (!okA) setRes(it.id, "ng");
       goDown(partB);
     }));
     const exB = el("div", { class: "explain", hidden: true });
@@ -826,9 +836,18 @@
       return box;
     }
 
-    /* --- ③ ふり返り --- */
+    /* --- ③ ふり返り（全部の問題に答えてから） --- */
     function revPane() {
       const box = el("div");
+      const done = store.get("ronri-res-" + d.id, {});
+      const left = d.questions.map((q, qi) => done[q.id] ? null : "問" + (qi + 1)).filter(Boolean);
+      if (left.length) {
+        box.append(el("div", { class: "card warn" },
+          el("p", null, el("b", null, "ふり返りは、全部の問題に答えてから見られる。")),
+          el("p", null, "まだ答えていない問題：" + left.join("・")),
+          el("div", { class: "btns" }, el("button", { type: "button", class: "go", onclick: () => setTab("q") }, "問題へもどる"))));
+        return box;
+      }
       const tbl = el("div", { class: "cmp one" },
         el("div", { class: "cmp-h" }, el("span", null, "段落"), el("span", null, "お手本の記号")));
       for (let i = 0; i < N; i++) {
@@ -1093,8 +1112,10 @@
         w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) show(w); });
       });
     }).catch(() => {});
+    // はじめて開いたとき（前の版がないとき）は、開き直さない
+    const hadController = !!navigator.serviceWorker.controller;
     let reloaded = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded) { reloaded = true; location.reload(); } });
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
   }
 
   route();

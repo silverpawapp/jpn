@@ -474,3 +474,19 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .helpi p{margin:0 0 10px;font-size:16px;line-height:1.8;background:var(--surface2);border-radius:8px;padding:8px 10px}
 .qp-body .pno{display:none}
 .helpi summary{list-style:none;gap:8px}.helpi summary::-webkit-details-marker{display:none}.helpi summary::before{content:"▶";font-size:11px;color:var(--focus);transition:transform .15s}.helpi[open] summary::before{transform:rotate(90deg)}
+/* ステップ2：型の文例 */
+.tcard{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 8px;background:var(--surface2)}
+.tc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tc-name{font-size:17px}
+.tc-fig{font-weight:700;color:var(--muted);font-size:15px;text-align:right}
+.tc-tmpl{font-size:15px;margin-top:2px}
+.tc-ex summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:40px;padding:0 12px;margin-top:6px;border:1px solid var(--accent);border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:14px}
+.tc-ex summary::-webkit-details-marker{display:none}
+.tc-ex[open] summary{background:var(--accent);color:#1b1300}
+.tc-text{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0 6px;font-size:16px;line-height:2}
+.tc-text s{color:var(--muted);text-decoration-thickness:2px}
+.tc-text b{border:1.5px solid var(--accent);border-radius:4px;padding:0 2px}
+.tc-sum{margin:4px 0;font-size:15px;border-left:4px solid var(--ok);padding-left:8px}
+.tc-note{margin:4px 0 2px;font-size:14px;color:var(--muted)}
+.next-hint{text-align:right;font-size:14px;color:var(--muted);margin:-12px 0 16px;min-height:1em}
+.nav-btn.go:disabled{opacity:.45;cursor:default}

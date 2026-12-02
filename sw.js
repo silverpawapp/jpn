@@ -1,5 +1,5 @@
 /* 電波がなくても使えるようにするしくみ。アプリや文章を直したら VERSION を上げる */
-const VERSION = "2026-12-02a";
+const VERSION = "2026-12-02h";
 const CACHE = "ronri-" + VERSION;
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
