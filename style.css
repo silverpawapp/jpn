@@ -490,3 +490,24 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .tc-note{margin:4px 0 2px;font-size:14px;color:var(--muted)}
 .next-hint{text-align:right;font-size:14px;color:var(--muted);margin:-12px 0 16px;min-height:1em}
 .nav-btn.go:disabled{opacity:.45;cursor:default}
+.bone-lab{font-size:13px;font-weight:700;color:var(--muted);min-width:5em}
+.chunk.extra{border-style:dashed;border-color:var(--ok);background:var(--ok-soft);color:var(--ink);font-weight:700}
+.chunk .eq{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.bone-sent{font-size:17px;margin:4px 0 8px}
+button.dot{border:0;padding:0;cursor:pointer;width:14px;height:14px}
+button.dot:disabled{opacity:.35;cursor:default}
+.done-note{background:var(--ok-soft);border:1px solid var(--ok);border-radius:10px;padding:6px 10px;font-size:14px;margin:0 0 6px}
+.dots{gap:8px}
+button.dot{width:26px;height:26px;padding:7px;background-clip:content-box;border-radius:50%}
+button.dot.on{outline-offset:-3px}
+.dots{gap:2px}
+button.dot{background-clip:content-box !important}
+.card-top{flex-wrap:wrap;gap:4px}
+.count-c{white-space:nowrap;margin-left:auto}
+.chunks.pick .chunk{font-size:16px;min-height:40px;padding:2px 8px}
+.chunk.picked{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.chunk.answer{border-color:var(--ok);background:var(--ok-soft);font-weight:700}
+button.qsticky{display:block;width:calc(100% + 32px);text-align:left;border:0;border-bottom:1px solid var(--line);cursor:pointer;font:inherit;color:inherit}
+button.qsticky .qtext{margin:0;font-weight:700;font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+button.qsticky.open .qtext{-webkit-line-clamp:unset;display:block}
+.qhint{font-size:15px;background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:6px;padding:6px 10px;margin:8px 0}

@@ -302,7 +302,7 @@
     backBtn.hidden = false; where.textContent = r.title; document.title = r.title + "｜" + APP;
     let i = Math.min(store.get("ronri-card", 0), r.cards.length - 1);
     const box = el("div", { class: "cardview" });
-    const dots = el("div", { class: "dots", "aria-hidden": "true" });
+    const dots = el("div", { class: "dots", role: "group", "aria-label": "問題をえらぶ" });
     const count = el("div", { class: "count-c" });
     const prev = el("button", { type: "button", class: "nav-btn" }, "◀ 前へ");
     const next = el("button", { type: "button", class: "nav-btn go" }, "次へ ▶");
@@ -356,22 +356,41 @@
       items = order.map((k) => d.items[k]);
     }
     let i = Math.min(store.get(RES + "-at", 0), items.length - 1);
+    const allDone = () => items.every((it) => res[it.id]);
+    // 全部終わっているときは、1問目から見直せるようにする
+    if (allDone()) i = 0;
+    const firstOpen = () => { const k = items.findIndex((it) => !res[it.id]); return k < 0 ? items.length - 1 : k; };
 
     const lesson = el("details", { class: "lesson", open: Object.keys(res).length === 0 ? true : null },
       el("summary", null, "見分け方・考え方"),
       d.lesson.map((s) => el("section", { class: "gsec" }, el("h3", null, s.title), el("div", { html: s.html }))));
-    const dots = el("div", { class: "dots", "aria-hidden": "true" });
+    const dots = el("div", { class: "dots", role: "group", "aria-label": "問題をえらぶ" });
     const count = el("div", { class: "count-c" });
     const box = el("div");
     const prev = el("button", { type: "button", class: "nav-btn" }, "◀ 前へ");
     const next = el("button", { type: "button", class: "nav-btn go" }, "次へ ▶");
     const nextHint = el("p", { class: "next-hint", "aria-live": "polite" });
+    const doneNote = el("p", { class: "done-note", hidden: true }, "全部終わっている。点を押すと好きな問題を見直せる。全部やり直すときは、下の「最初からやり直す」を押す。");
+    const resetB = el("button", { type: "button", class: "small-btn" }, "↺ 最初からやり直す");
+    resetB.addEventListener("click", () => {
+      if (!resetB.dataset.sure) { resetB.dataset.sure = "1"; resetB.textContent = "もう一度押すと、このステップの記録が消える"; return; }
+      try { [RES, RES + "-at", RES + "-order"].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* 保存できない端末 */ }
+      showStep(n).then(() => { main.scrollTop = 0; });
+    });
     function drawDots() {
       // 答えるまで「次へ」は押せない
       const answered = !!res[items[i].id];
       next.disabled = !answered;
       nextHint.textContent = answered ? "" : "答えると「次へ」が押せるようになる";
-      dots.replaceChildren(...items.map((it, j) => el("span", { class: "dot" + (j === i ? " on" : "") + (res[it.id] ? " r-" + res[it.id] : "") })));
+      // 点を押すと、その問題へ（答えた問題と、次に解く問題だけ）
+      const fo = firstOpen();
+      dots.replaceChildren(...items.map((it, j) => {
+        const can = j <= fo || !!res[it.id];
+        const b = el("button", { type: "button", class: "dot" + (j === i ? " on" : "") + (res[it.id] ? " r-" + res[it.id] : ""), "aria-label": (j + 1) + "問目", disabled: !can });
+        b.addEventListener("click", () => { i = j; show(); box.scrollIntoView({ block: "start" }); });
+        return b;
+      }));
+      doneNote.hidden = !allDone();
       const ok = Object.values(res).filter((v) => v === "ok").length;
       count.textContent = (i + 1) + " / " + items.length + (Object.keys(res).length ? "　正解 " + ok : "");
     }
@@ -391,10 +410,12 @@
       el("h1", null, "ステップ" + n + "　" + d.title),
       el("p", { class: "muted" }, d.sub),
       lesson,
+      doneNote,
       el("div", { class: "card-top" }, dots, count),
       box,
       el("div", { class: "card-nav" }, prev, next),
-      nextHint);
+      nextHint,
+      el("div", { class: "btns center" }, resetB));
     show();
   }
   const verdict = (ok, txt) => el("div", { class: "verdict " + (ok ? "ok" : "ng") }, txt);
@@ -418,10 +439,15 @@
       phase = "done";
       guide.textContent = "骨組みが見つかった。主語と述語をつなげて読もう。";
       btns.forEach((b) => { b.disabled = true; });
+      (it.extra || []).forEach((e) => btns[e.i].classList.add("extra"));
       setRes(it.id, anyMiss ? "ng" : "ok");
       ex.replaceChildren(
         verdict(!anyMiss, anyMiss ? "骨組みを確かめよう" : "正解！"),
-        el("div", { class: "bone" }, el("span", { class: "chunk subj" }, it.chunks[it.subj]), el("span", { class: "bone-ar" }, "＋"), el("span", { class: "chunk pred" }, it.chunks[it.pred])),
+        el("div", { class: "bone" }, el("span", { class: "bone-lab" }, "骨組み"), el("span", { class: "chunk subj" }, it.chunks[it.subj]), el("span", { class: "bone-ar" }, "＋"), el("span", { class: "chunk pred" }, it.chunks[it.pred])),
+        (it.extra || []).length ? el("div", { class: "bone" }, el("span", { class: "bone-lab" }, "意味を足す"),
+          ...it.extra.map((e) => el("span", { class: "chunk extra" }, el("span", { class: "eq" }, e.q), it.chunks[e.i]))) : "",
+        (it.extra || []).length ? el("p", { class: "bone-sent" }, "→ ",
+          el("b", null, [it.subj, it.pred].concat(it.extra.map((e) => e.i)).sort((a, b) => a - b).map((k) => it.chunks[k]).join("").replace(/、(?=[^、]*。$)/, "").replace(/、、/g, "、"))) : "",
         el("p", null, it.why),
         el("div", { class: "btns" }, againBtn(() => card.replaceWith(step0Card(d, it, setRes)))));
       ex.hidden = false; msg.textContent = ""; goDown(ex);
@@ -832,7 +858,14 @@
     function qPane() {
       const box = el("div");
       d.questions.forEach((q, qi) => box.append(renderQuestion(d, q, qi)));
-      box.append(el("div", { class: "btns center" }, el("button", { type: "button", class: "go big", onclick: () => setTab("rev") }, "ふり返りへ ▶")));
+      const resetB = el("button", { type: "button", class: "small-btn" }, "↺ 全部の問題を最初からやり直す");
+      resetB.addEventListener("click", () => {
+        if (!resetB.dataset.sure) { resetB.dataset.sure = "1"; resetB.textContent = "もう一度押すと、この文章の記録が消える"; return; }
+        try { localStorage.removeItem("ronri-res-" + d.id); } catch (e) { /* 保存できない端末 */ }
+        setTab("q");
+      });
+      box.append(el("div", { class: "btns center" }, el("button", { type: "button", class: "go big", onclick: () => setTab("rev") }, "ふり返りへ ▶")),
+        el("div", { class: "btns center" }, resetB));
       return box;
     }
 
@@ -989,7 +1022,11 @@
     if (prev) { resMark.className = "qres " + prev; resMark.textContent = prev === "ok" ? "○ 正解" : "× まちがい"; }
 
     card.append(el("div", { class: "qhead" }, el("span", { class: "qno" }, "問" + (qi + 1)), el("span", { class: "qkind" }, q.kind), resMark));
-    card.append(el("div", { class: "qsticky" }, el("p", { class: "qtext" }, q.q)));
+    // 問題文は上に残す。長いときは押すと全部見える
+    const qs = el("button", { type: "button", class: "qsticky", "aria-expanded": "false" }, el("span", { class: "qtext" }, q.q));
+    qs.addEventListener("click", () => { const o = qs.classList.toggle("open"); qs.setAttribute("aria-expanded", String(o)); });
+    card.append(qs);
+    if (q.hint) card.append(el("p", { class: "qhint" }, el("b", null, "ヒント："), q.hint));
     if (q.line) {
       const pi = paraOf(q.line) - 1;
       card.append(el("div", { class: "qquote" }, el("span", null, "傍線部：" + q.quote.split("／").map((x) => "「" + x + "」").join("と") + "（" + circled(pi + 1) + "段落）")));
@@ -1008,11 +1045,14 @@
     }));
     card.append(el("p", { class: "muted small" }, "この問題で読む段落（" + rangeTxt + "）。たたんだ段落は、押すと開く。"), passage);
     // 根拠の文をタップしてから答える
-    let unlocked = false;
+    // （抜き出しを言葉のタップで答える問題は、それ自体が根拠さがしなので、この手順はない）
+    let unlocked = !!q.pick;
     let enable = () => {};
-    const evMsg = evidenceTask(passage, q.evidence, "ほかの段落も開いて、さがしてみよう。", () => { unlocked = true; gateMsg.hidden = true; enable(); });
-    const gateMsg = el("p", { class: "qtext hl" }, "まず、答えの根拠になる文を、上の本文の中でタップしよう。");
-    card.append(gateMsg, evMsg);
+    if (!q.pick) {
+      const gateMsg = el("p", { class: "qtext hl" }, "まず、答えの根拠になる文を、上の本文の中でタップしよう。");
+      const evMsg = evidenceTask(passage, q.evidence, "ほかの段落も開いて、さがしてみよう。", () => { unlocked = true; gateMsg.hidden = true; enable(); });
+      card.append(gateMsg, evMsg);
+    }
     const body = el("div");
     card.append(body);
     const evBtn = () => el("button", { type: "button", class: "small-btn", onclick: () => {
@@ -1039,6 +1079,48 @@
         enable = () => cl.setDisabled(false);
         if (!unlocked) cl.setDisabled(true);
         body.append(cl.el, ex);
+      } else if (q.type === "extract" && q.pick) {
+        // 抜き出し：⑤の言葉を、はじめと終わりの2回タップして選ぶ
+        const P = q.pick;
+        let a = null, b = null;
+        const cbtn = P.chunks.map((c) => el("button", { type: "button", class: "chunk" }, c));
+        const sel = el("p", { class: "msg", "aria-live": "polite" }, "はじめの言葉をタップしよう。");
+        const go = el("button", { type: "button", class: "go", disabled: true }, "答え合わせ");
+        const ex = el("div", { class: "explain", hidden: true });
+        const clean = (t) => t.replace(/^[、。]+|[、。]+$/g, "");
+        const paint = () => {
+          cbtn.forEach((bt, k) => {
+            bt.classList.toggle("picked", a !== null && (b === null ? k === a : k >= a && k <= b));
+          });
+          if (a === null) { sel.textContent = "はじめの言葉をタップしよう。"; go.disabled = true; return; }
+          if (b === null) { sel.textContent = "次に、終わりの言葉をタップしよう。"; go.disabled = true; return; }
+          const t = clean(P.chunks.slice(a, b + 1).join(""));
+          sel.textContent = "選んだ部分：「" + t + "」（" + [...t].length + "字）";
+          go.disabled = false;
+        };
+        cbtn.forEach((bt, k) => bt.addEventListener("click", () => {
+          if (bt.disabled) return;
+          if (a === null || b !== null) { a = k; b = null; }
+          else if (k < a) { b = a; a = k; }
+          else b = k;
+          paint();
+        }));
+        go.addEventListener("click", () => {
+          const t = clean(P.chunks.slice(a, b + 1).join(""));
+          const ok = t === q.answerFull;
+          setRes(ok ? "ok" : "ng");
+          go.disabled = true;
+          cbtn.forEach((bt, k) => { bt.disabled = true; bt.classList.remove("picked"); if (k >= P.start && k <= P.end) bt.classList.add("answer"); });
+          ex.replaceChildren(
+            el("div", { class: "verdict " + (ok ? "ok" : "ng") }, ok ? "正解！" : "答えは、緑の部分"),
+            el("div", { class: "model" }, "抜き出す部分：「" + q.answerFull + "」（" + [...q.answerFull].length + "字）"),
+            el("p", null, q.explain),
+            el("div", { class: "btns" }, evBtn(), el("button", { type: "button", class: "small-btn", onclick: reset }, "もう一度")));
+          ex.hidden = false;
+        });
+        body.append(
+          el("p", { class: "qtext hl" }, circled(P.para) + "の文から、抜き出す部分の「はじめの言葉」と「終わりの言葉」をタップしよう。まちがえたら、もう一度はじめの言葉からタップし直せる。"),
+          el("div", { class: "chunks pick" }, cbtn), sel, el("div", { class: "btns" }, go), ex);
       } else if (q.type === "extract") {
         const inp = el("input", { class: "inp", type: "text", autocomplete: "off", "aria-label": "はじめの" + q.len + "字", maxlength: String(q.len + 3) });
         const ex = el("div", { class: "explain", hidden: true });
