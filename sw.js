@@ -1,9 +1,9 @@
 /* 電波がなくても使えるようにするしくみ。アプリや文章を直したら VERSION を上げる */
-const VERSION = "2026-12-01b";
+const VERSION = "2026-12-02a";
 const CACHE = "ronri-" + VERSION;
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
-  "texts/index.json", "texts/guide.json", "texts/reading.json",
+  "texts/index.json", "texts/guide.json", "texts/reading.json", "texts/step0.json", "texts/step1.json", "texts/step2.json", "texts/step3.json", "texts/step4.json", "texts/help.json",
   "texts/mayou/text.json"];
 
 self.addEventListener("install", (e) => {
